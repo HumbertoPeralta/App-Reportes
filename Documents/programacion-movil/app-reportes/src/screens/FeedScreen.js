@@ -1,44 +1,39 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
 import ReportCard from '../components/ReportCard';
-import { globalStyles } from '../styles/globalStyles';
 
-const reports = [
-  {
-    id: 1,
-    name: 'Ana García',
-    location: 'Centro de la ciudad',
-    time: 'Hace 2 horas',
-    description: 'Problema con el alumbrado público en la calle principal',
-    emoji: '📸',
-  },
-  {
-    id: 2,
-    name: 'Carlos Mendoza',
-    location: 'Parque Central',
-    time: 'Hace 4 horas',
-    description: 'Basura acumulada en los contenedores del parque',
-    emoji: '🌳',
-  },
-];
-
-const FeedScreen = () => {
+export default function FeedScreen({ navigation, reports }) {
   return (
-    <View style={globalStyles.container}>
-      <View style={globalStyles.headerContainer}>
-        <Text style={globalStyles.title}>Feed de Reportes</Text>
-        <TouchableOpacity style={globalStyles.addButton}>
-          <Text style={globalStyles.addButtonText}>+ Agregar</Text>
-        </TouchableOpacity>
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Feed de Reportes</Text>
+        <Button
+          title="+ Agregar"
+          onPress={() => navigation.navigate('Nuevo Reporte')}
+        />
       </View>
 
-      <ScrollView>
-        {reports.map(report => (
-          <ReportCard key={report.id} report={report} />
-        ))}
-      </ScrollView>
+      <FlatList
+        data={reports}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => <ReportCard report={item} />}
+        ListEmptyComponent={
+          <Text style={{ textAlign: 'center', marginTop: 20 }}>
+            No hay reportes todavía.
+          </Text>
+        }
+      />
     </View>
   );
-};
+}
 
-export default FeedScreen;
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#fff', padding: 10 },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  title: { fontSize: 22, fontWeight: 'bold' },
+});
